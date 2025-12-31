@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "eggs",
+	"version": "${version}",
+	"name": "Way Too Much Eggs",
+	"description": "Mnogo eggs (waffle's)",
+	"authors": [
+		"Moscow146"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/eggs/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.moscow146.WayTooMuchEggs"
+		],
+		"client": [
+			"com.moscow146.WayTooMuchEggsClient"
+		],
+		"fabric-datagen": [
+			"com.moscow146.WayTooMuchEggsDataGenerator"
+		]
+	},
+	"mixins": [
+		"eggs.mixins.json",
+		{
+			"config": "eggs.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.3",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

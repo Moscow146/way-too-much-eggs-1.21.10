@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+         "type": "minecraft:item",
+          "name": "minecraft:egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:multi_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:explosive_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:random_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:mob_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:diamond_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:ender_egg"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eggs:damage_egg"
+        }
+      ]
+    }
+  ]
+}
