@@ -11,64 +11,26 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
 
 import java.util.Objects;
 
-public class ExplosiveEggEntity extends ThrownItemEntity {
+public class ExplosiveEggEntity extends BaseEggEntity {
     private static final EntityDimensions EMPTY_DIMENSIONS = EntityDimensions.fixed(0.0F, 0.0F);
 
-    public ExplosiveEggEntity(EntityType<? extends net.minecraft.entity.projectile.thrown.EggEntity> entityType, World world) {
-        super(entityType, world);
-    }
+    public ExplosiveEggEntity(EntityType<? extends ThrownItemEntity> type, World world) { super(type, world); }
+    public ExplosiveEggEntity(World world, LivingEntity owner, ItemStack stack) { super(world, owner, stack); }
+    public ExplosiveEggEntity(World world, double x, double y, double z, ItemStack stack) { super(world, x, y, z, stack); }
 
-    public ExplosiveEggEntity(World world, LivingEntity owner, ItemStack stack) {
-        super(EntityType.EGG, owner, world, stack);
-    }
+    @Override
+    protected void onServerCollision(ServerWorld world, HitResult hitResult) {
+        int count = this.random.nextInt(32) == 0 ? 4 : 1;
 
-    public ExplosiveEggEntity(World world, double x, double y, double z, ItemStack stack) {
-        super(EntityType.EGG, x, y, z, world, stack);
-    }
-
-    public void handleStatus(byte status) {
-        if (status == 3) {
-            double d = 0.08;
-
-            for(int i = 0; i < 8; ++i) {
-                this.getEntityWorld().addParticleClient(new ItemStackParticleEffect(ParticleTypes.ITEM, this.getStack()), this.getX(), this.getY(), this.getZ(), ((double)this.random.nextFloat() - (double)0.5F) * 0.08, ((double)this.random.nextFloat() - (double)0.5F) * 0.08, ((double)this.random.nextFloat() - (double)0.5F) * 0.08);
-            }
+        for(int j = 0; j < count; ++j) {
+            world.createExplosion(this, this.getX(), this.getY(), this.getZ(), 2.0f, World.ExplosionSourceType.MOB);
         }
-
-    }
-
-    protected void onEntityHit(EntityHitResult entityHitResult) {
-        super.onEntityHit(entityHitResult);
-        entityHitResult.getEntity().serverDamage(this.getDamageSources().thrown(this, this.getOwner()), 0.0F);
-    }
-
-    protected void onCollision(HitResult hitResult) {
-        super.onCollision(hitResult);
-        if (!this.getEntityWorld().isClient()) {
-            if (this.random.nextInt(8) == 0) {
-                int i = 1;
-                if (this.random.nextInt(32) == 0) {
-                    i = 4;
-                }
-
-                for(int j = 0; j < i; ++j) {
-                    this.getEntityWorld().createExplosion(this, this.getX(), this.getY(), this.getZ(), 3.0f, World.ExplosionSourceType.MOB);
-                }
-            }
-
-            this.getEntityWorld().sendEntityStatus(this, (byte)3);
-            this.discard();
-        }
-
-    }
-
-    protected Item getDefaultItem() {
-        return Items.EGG;
     }
 }
